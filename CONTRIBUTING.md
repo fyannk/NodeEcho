@@ -63,6 +63,12 @@ You remain the author. You have read, understood and tested everything you
 submit, and you sign it off under the DCO as your own work. An agent working
 in this repository follows `AGENTS.md`.
 
+The maintainer's own agent is the one exception: it signs its commits off in
+the maintainer's name, by the maintainer's standing decision, before the
+maintainer has read them. CI, and the maintainer's review after the merge,
+stand in for that reading. Any other contributor's agent works under the rule
+above.
+
 ## Review
 
 The maintainer reviews every pull request. CI must be green; the review
@@ -72,7 +78,8 @@ Expect questions rather than silent rewrites.
 Dependency updates are the exception: pull requests opened by Dependabot,
 and by the Go toolchain workflow for a new Go patch release, merge
 themselves once the required checks pass, without a person's review. Their
-commits are a bot's and carry no sign-off.
+commits are a bot's and carry no sign-off. The maintainer's agent merges its
+own pull requests the same way, once the required checks pass.
 
 ## Security
 

@@ -113,16 +113,23 @@ cd web && npm ci && npm run typecheck && npm run build
 
 - Conventional Commits, compact: a subject line and a short what/why body.
   No issue or PR numbers in commit messages.
-- Commits are signed off (`git commit -s`) by the human author, who has read
-  and tested the change. A pull request check refuses commits without it.
-  Commits by bots (Dependabot, the updates App) carry no sign-off and are
-  exempt.
+- Commits are signed off (`git commit -s`) in the maintainer's name. The
+  maintainer has decided once and for all to sign off the agent's commits
+  before reading them; CI and the review after the merge stand in for that
+  reading (see `CONTRIBUTING.md`). A pull request check refuses commits
+  without it. Commits by bots (Dependabot, the updates App) carry no
+  sign-off and are exempt.
 - AI assistance is disclosed everywhere, without exception: an
   `Assisted-by: <tool>` trailer next to the sign-off in every assisted
   commit, a `Disclosure` section in every assisted issue and pull request.
   The tool is not an author: no `Co-Authored-By` line for it. See
   `CONTRIBUTING.md`.
 - Never name the maintainer's employer anywhere in the repository.
-- Propose commit messages and wait for the maintainer's approval before
-  committing; never push, open or comment on issues and PRs without explicit
-  approval of the exact text.
+- **Merge on green.** When a change is done and the local gates pass
+  (`make test`, `make lint`, and whatever else it touches), commit, push,
+  open the pull request and enable auto-merge (`gh pr merge <n> --auto
+  --rebase`) without asking. If a check fails, fix it rather than handing
+  the merge back.
+- Still ask first, with the exact text: tags, releases and anything else
+  that publishes; opening or commenting on issues; commenting on pull
+  requests other than your own.
