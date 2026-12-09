@@ -5,7 +5,7 @@
 # than taken from the upstream opm image, which ships them built with an older
 # Go and dependencies that carry fixable vulnerabilities. opm is built without
 # cgo: its SQLite backend is unused by a file-based catalog.
-FROM --platform=$BUILDPLATFORM golang:1.27.4@sha256:5e8afd493a7124a8586e134d9b532731161d4b9becf9dee5a5956b107426f93d AS tools
+FROM --platform=$BUILDPLATFORM golang:1.27.5@sha256:6db9523eb7ed8157357b9730693b4f860d7b087b22b3beda68c31f222a90f3c4 AS tools
 ARG BUILDARCH
 ARG TARGETOS=linux
 ARG TARGETARCH=amd64
@@ -18,7 +18,7 @@ RUN GOOS=linux GOARCH=${BUILDARCH} go build -tags=json1,netgo,osusergo,container
  && GOOS=${TARGETOS} GOARCH=${TARGETARCH} go build -ldflags="-s -w" -o /out/target/grpc_health_probe github.com/grpc-ecosystem/grpc-health-probe
 
 # The build platform's opm validates the catalog and fills the cache.
-FROM --platform=$BUILDPLATFORM golang:1.27.4@sha256:5e8afd493a7124a8586e134d9b532731161d4b9becf9dee5a5956b107426f93d AS cache
+FROM --platform=$BUILDPLATFORM golang:1.27.5@sha256:6db9523eb7ed8157357b9730693b4f860d7b087b22b3beda68c31f222a90f3c4 AS cache
 COPY --from=tools /out/build/opm /bin/opm
 COPY nodeecho /configs/nodeecho
 RUN ["/bin/opm", "serve", "/configs", "--cache-dir=/tmp/cache", "--cache-only"]
