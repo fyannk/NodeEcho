@@ -20,6 +20,12 @@ updates:
     # (hack/bump-go-toolchain.sh) moves both, Dependabot would move one.
     ignore:
       - dependency-name: golang
+      # A k8s.io minor version comes with the controller-runtime release
+      # built on it: controller-runtime's own update pulls it in. Moved
+      # alone, it breaks the build (k8s.io 0.38 against controller-runtime
+      # 0.25). Patch releases still come.
+      - dependency-name: "k8s.io/*"
+        update-types: ["version-update:semver-minor"]
     groups:
       go-routine-updates:
         applies-to: version-updates
